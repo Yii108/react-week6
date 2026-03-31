@@ -4,7 +4,9 @@ import Home from "./views/front/Home";
 import Products from "./views/front/Products";
 import SingleProduct from "./views/front/SingleProduct";
 import Cart from "./views/front/Cart";
+import Login from "./views/front/Login";
 import NotFound from "./views/front/NotFound";
+import ProductsPage from "./pages/ProductsPage";
 
 export const router = createHashRouter([
   {
@@ -12,7 +14,7 @@ export const router = createHashRouter([
     element: <FrontendLayout />,
     children: [
       {
-        index: true, // 預設首頁
+        index: true,
         element: <Home />,
       },
       {
@@ -20,17 +22,25 @@ export const router = createHashRouter([
         element: <Products />,
       },
       {
-        path: "product/:id", // 動態參數
+        path: "product/:id",
         element: <SingleProduct />,
       },
       {
         path: "cart",
         element: <Cart />,
       },
+      {
+        path: "login",
+        element: <Login />,
+      },
     ],
   },
   {
-    path: "*", // 404 頁面
+    path: "/admin/product",
+    element: <ProductsPage />,
+  },
+  {
+    path: "*",
     element: <NotFound />,
   },
 ]);

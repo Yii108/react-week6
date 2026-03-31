@@ -1,38 +1,19 @@
-import { useState } from "react";
+import { useForm } from "react-hook-form";
 import PropTypes from "prop-types";
 
-/**
- * 登入表單組件
- */
 const LoginForm = ({ onSubmit, loading, error, onClearError }) => {
-  const [formData, setFormData] = useState({
-    username: "",
-    password: "",
-  });
-
-  const handleInputChange = (e) => {
-    const { id, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [id]: value,
-    }));
-    // 當用戶開始輸入時，清除錯誤訊息
-    if (error && onClearError) {
-      onClearError();
-    }
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onSubmit(formData);
-  };
+  const {
+    register,
+    formState: { errors },
+    handleSubmit,
+  } = useForm();
 
   return (
     <div className="container login">
       <div className="row justify-content-center">
         <h1 className="h3 mb-3 font-weight-normal">請先登入</h1>
         <div className="col-8">
-          <form id="form" className="form-signin" onSubmit={handleSubmit}>
+          <form id="form" className="form-signin" onSubmit={handleSubmit(onSubmit)}>
             {/* 錯誤訊息顯示 */}
             {error && (
               <div className="alert alert-danger" role="alert">
@@ -44,33 +25,43 @@ const LoginForm = ({ onSubmit, loading, error, onClearError }) => {
             <div className="form-floating mb-3">
               <input
                 type="email"
-                className="form-control"
+                className={`form-control ${errors.username ? "is-invalid" : ""}`}
                 id="username"
-                name="username"
                 placeholder="name@example.com"
-                value={formData.username}
-                onChange={handleInputChange}
-                required
                 autoFocus
                 disabled={loading}
+                {...register("username", {
+                  required: "請輸入 Email",
+                  pattern: {
+                    value: /^\S+@\S+$/i,
+                    message: "Email 格式不正確",
+                  },
+                  onChange: () => { if (error && onClearError) onClearError(); },
+                })}
               />
               <label htmlFor="username">Email address</label>
+              {errors.username && (
+                <p className="invalid-feedback">{errors.username.message}</p>
+              )}
             </div>
 
             {/* 密碼輸入欄位 */}
             <div className="form-floating">
               <input
                 type="password"
-                className="form-control"
+                className={`form-control ${errors.password ? "is-invalid" : ""}`}
                 id="password"
-                name="password"
                 placeholder="Password"
-                value={formData.password}
-                onChange={handleInputChange}
-                required
                 disabled={loading}
+                {...register("password", {
+                  required: "請輸入密碼",
+                  onChange: () => { if (error && onClearError) onClearError(); },
+                })}
               />
               <label htmlFor="password">Password</label>
+              {errors.password && (
+                <p className="invalid-feedback">{errors.password.message}</p>
+              )}
             </div>
 
             {/* 登入按鈕 */}
