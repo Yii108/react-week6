@@ -43,6 +43,20 @@ const ProductDetail = ({ product }) => {
             {product.content}
           </p>
 
+          {/* 尺寸與評價 */}
+          {product.size && (
+            <p className="card-text">
+              <strong>尺寸：</strong>
+              {{ lg: "大", md: "中", sm: "小" }[product.size]}
+            </p>
+          )}
+          {product.rating && (
+            <p className="card-text">
+              <strong>評價：</strong>
+              {"⭐".repeat(Number(product.rating))}（{product.rating} 星）
+            </p>
+          )}
+
           {/* 價格顯示 */}
           <div className="d-flex align-items-center">
             <p className="card-text text-secondary mb-0">
@@ -87,6 +101,8 @@ ProductDetail.propTypes = {
     origin_price: PropTypes.number,
     price: PropTypes.number,
     is_enabled: PropTypes.oneOfType([PropTypes.bool, PropTypes.number]),
+    size: PropTypes.string,
+    rating: PropTypes.string,
   }),
 };
 

@@ -85,6 +85,7 @@ export const API_ENDPOINTS = {
   PRODUCTS: `/api/${API_PATH}/admin/products`,
   PRODUCT: (id) => `/api/${API_PATH}/admin/product/${id}`,
   CREATE_PRODUCT: `/api/${API_PATH}/admin/product`,
+  UPLOAD_IMAGE: `/api/${API_PATH}/admin/upload`,
 };
 
 export default apiClient;

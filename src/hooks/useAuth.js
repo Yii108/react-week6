@@ -58,15 +58,12 @@ export const useAuth = () => {
         ?.split("=")[1];
 
       if (!token) {
-        console.log("未找到 token");
         return false;
       }
 
-      const res = await apiClient.post(API_ENDPOINTS.CHECK_AUTH);
-      console.log("登入驗證成功:", res.data);
+      await apiClient.post(API_ENDPOINTS.CHECK_AUTH);
       return true;
-    } catch (err) {
-      console.error("登入驗證失敗:", err.response?.data?.message);
+    } catch {
       return false;
     }
   };
@@ -77,8 +74,8 @@ export const useAuth = () => {
   const logout = async () => {
     try {
       await apiClient.post(API_ENDPOINTS.LOGOUT);
-    } catch (err) {
-      console.error("登出 API 失敗:", err.response?.data?.message);
+    } catch {
+      // 忽略登出 API 錯誤，仍清除本地 token
     } finally {
       document.cookie = "hexToken=;expires=Thu, 01 Jan 1970 00:00:00 GMT;";
       setIsAuth(false);
